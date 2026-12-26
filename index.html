@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0a07" />
+  <title>The Oak &amp; Ember — Кофейня и сигарная гостиная</title>
+  <meta
+    name="description"
+    content="The Oak & Ember — современная кофейня и классическая сигарная гостиная в британском стиле с отделкой из массива дуба. Спешелти кофе, кедровый хьюмидор и атмосфера тишины."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle SVG noise & liquid refraction helpers -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="liquid-distort" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.012 0.018"
+          numOctaves="2"
+          seed="7"
+          result="noise"
+        />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Ambient Oak Paneling & Liquid Light Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="oak-slats"></div>
+    <div class="liquid-orb orb-amber"></div>
+    <div class="liquid-orb orb-emerald"></div>
+    <div class="liquid-orb orb-copper"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Floating Liquid Glass Header -->
+  <header class="site-header" id="header">
+    <div class="header-pill liquid-glass">
+      <a href="#top" class="brand" aria-label="The Oak & Ember — на главную">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="10" stroke="currentColor" stroke-width="1.2" opacity="0.65" />
+            <path d="M11 24C11 17 15.5 11 18 11C20.5 11 25 17 25 24" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+            <circle cx="18" cy="18.5" r="2.2" fill="currentColor" />
+            <path d="M13 25.5H23" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">The Oak &amp; Ember</span>
+          <span class="brand-sub">Coffee &amp; Cigar House</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <a href="#craft">О доме</a>
+        <a href="#menu">Карта</a>
+        <a href="#lounge">Гостиная</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-liquid-gold btn-sm" data-open-booking>
+          <span>Бронь стола</span>
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Liquid Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" data-close-drawer></div>
+    <div class="mobile-drawer-panel liquid-glass-strong">
+      <div class="mobile-drawer-head">
+        <span class="eyebrow">St. James’s Spirit · Moscow</span>
+        <button type="button" class="drawer-close" data-close-drawer aria-label="Закрыть меню">
+          &times;
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a href="#craft" data-close-drawer>О доме</a>
+        <a href="#menu" data-close-drawer>Кофе и сигары</a>
+        <a href="#lounge" data-close-drawer>Дубовая гостиная</a>
+        <a href="#contacts" data-close-drawer>Адрес и связь</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <button type="button" class="btn btn-liquid-gold btn-full" data-open-booking data-close-drawer>
+          <span>Забронировать кресло</span>
+        </button>
+        <p class="mobile-meta">Ежедневно · 09:00 – 01:00<br />Малая Бронная, 18</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-media">
+        <img
+          src="./assets/hero.jpg"
+          alt="Интерьер The Oak & Ember — классический британский сигарный лаунж с панелями из массива дуба и кожаными креслами"
+          class="hero-img"
+        />
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-content reveal">
+          <div class="hero-badge liquid-glass-chip">
+            <span class="badge-dot"></span>
+            <span>Британская классика · Liquid Aesthetic</span>
+          </div>
+
+          <h1 class="hero-title">
+            Массив дуба,<br />
+            <em>густой эспрессо</em><br />
+            и тихий дым.
+          </h1>
+
+          <p class="hero-subtitle">
+            Камерная кофейня и сигарная гостиная с характером лондонского клуба на
+            Сент-Джеймс. Авторская обжарка, выдержанный кедровый хьюмидор и
+            современный комфорт без лишней суеты.
+          </p>
+
+          <div class="hero-cta">
+            <button type="button" class="btn btn-liquid-gold" data-open-booking>
+              <span>Забронировать кресло</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <a href="#menu" class="btn btn-liquid-glass">
+              <span>Открыть карту</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Business Card Quick Strip -->
+        <div class="hero-strip liquid-glass reveal" data-delay="120">
+          <div class="strip-item">
+            <span class="strip-label">График</span>
+            <strong class="strip-value">09:00 — 01:00</strong>
+            <span class="strip-note">Пт–Сб до 02:30</span>
+          </div>
+          <div class="strip-divider" aria-hidden="true"></div>
+          <div class="strip-item">
+            <span class="strip-label">Адрес</span>
+            <strong class="strip-value">Малая Бронная, 18</strong>
+            <span class="strip-note">м. Тверская / Патриаршие</span>
+          </div>
+          <div class="strip-divider" aria-hidden="true"></div>
+          <div class="strip-item">
+            <span class="strip-label">Формат</span>
+            <strong class="strip-value">Кофе &amp; Хьюмидор</strong>
+            <span class="strip-note">Общий зал и 2 кабинета</span>
+          </div>
+          <div class="strip-divider" aria-hidden="true"></div>
+          <div class="strip-item">
+            <span class="strip-label">Консьерж</span>
+            <a href="tel:+74951204890" class="strip-value strip-link">+7 (495) 120-48-90</a>
+            <span class="strip-note">Бронь и подбор сигар</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craft & Heritage Section -->
+    <section class="section" id="craft">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 / Философия дома</span>
+          <h2 class="section-title">
+            Традиция <em>английского</em> дерева<br />в живом современном свете
+          </h2>
+          <p class="section-lead">
+            Днём здесь звучит тонкий аромат свежемолотой Эфиопии и тёплая беседа за
+            широкой дубовой стойкой. После заката свет приглушается, открываются двери
+            хьюмидора, и время замедляет ход.
+          </p>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-card craft-card-photo reveal" data-tilt>
+            <div class="craft-media">
+              <img
+                src="./assets/coffee.jpg"
+                alt="Эспрессо и кортадо в керамических чашках на дубовом столе"
+                loading="lazy"
+              />
+              <div class="craft-media-shade"></div>
+            </div>
+            <div class="craft-float liquid-glass-subtle">
+              <span class="chip-tag">Morning &amp; Day</span>
+              <h3>Ремесленный кофе</h3>
+              <p>
+                Эспрессо на зерне тёмной клубной и светлой фильтр-обжарки. Вода с
+                точной минерализацией, латунный сервис и подача в ручной керамике.
+              </p>
+            </div>
+          </article>
+
+          <article class="craft-card craft-card-photo reveal" data-delay="100" data-tilt>
+            <div class="craft-media">
+              <img
+                src="./assets/cigar.jpg"
+                alt="Кедровый хьюмидор с премиальными сигарами и латунным каттером"
+                loading="lazy"
+              />
+              <div class="craft-media-shade"></div>
+            </div>
+            <div class="craft-float liquid-glass-subtle">
+              <span class="chip-tag">Evening &amp; Ritual</span>
+              <h3>Кедровый хьюмидор</h3>
+              <p>
+                Более 110 витол Кубы, Никарагуа и Доминиканы при стабильной влажности
+                69–71%. Поможем с выбором, обрежем и подадим в пару к вашему напитку.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar liquid-glass reveal">
+            <span class="pillar-num">I</span>
+            <h4>Массив английского дуба</h4>
+            <p>
+              Стеновые панели ручной фрезеровки, промасленная столешница и тёплый
+              янтарный свет без резкого глянца.
+            </p>
+          </div>
+          <div class="pillar liquid-glass reveal" data-delay="80">
+            <span class="pillar-num">II</span>
+            <h4>Приточная тишина</h4>
+            <p>
+              Бесшумная система вентиляции обновляет воздух до 18 раз в час — дым не
+              мешает вкусу кофе и беседе.
+            </p>
+          </div>
+          <div class="pillar liquid-glass reveal" data-delay="160">
+            <span class="pillar-num">III</span>
+            <h4>Личный сервис</h4>
+            <p>
+              Постоянным гостям доступны именные кедровые ячейки для хранения
+              собственной коллекции сигар.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Liquid Menu Section -->
+    <section class="section section-menu" id="menu">
+      <div class="container">
+        <div class="menu-top reveal">
+          <div>
+            <span class="eyebrow">02 / Избранная карта</span>
+            <h2 class="section-title">Кофе, сигары и <em>точные пары</em></h2>
+          </div>
+
+          <div class="liquid-tabs liquid-glass" role="tablist" aria-label="Разделы меню">
+            <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="tab-btn is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-coffee"
+              id="tab-coffee"
+              data-tab="coffee"
+            >
+              Кофе
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-cigars"
+              id="tab-cigars"
+              data-tab="cigars"
+            >
+              Хьюмидор
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-pairings"
+              id="tab-pairings"
+              data-tab="pairings"
+            >
+              Пейринги
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-panels liquid-glass-strong reveal" data-delay="100">
+          <!-- Coffee Panel -->
+          <div class="menu-panel is-active" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee">
+            <div class="menu-grid">
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Двойной эспрессо «Oak House Blend»</h4>
+                  <span class="menu-price">390 ₽</span>
+                </div>
+                <p>Тёмный шоколад, жареный фундук, лёгкая дымность. Идеален к крепким витолам.</p>
+                <span class="menu-meta">60 мл · Бразилия / Колумбия</span>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Кортадо на топлёном молоке</h4>
+                  <span class="menu-price">460 ₽</span>
+                </div>
+                <p>Бархатистый баланс плотного эспрессо и сладкой сливочной текстуры.</p>
+                <span class="menu-meta">120 мл · Фирменная подача</span>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Раф «Кедр и бобы тонка»</h4>
+                  <span class="menu-price">560 ₽</span>
+                </div>
+                <p>Древесно-пряный авторский напиток с лёгким тёплым шлейфом муската и ванили.</p>
+                <span class="menu-meta">220 мл · Хит гостиной</span>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Флэт-уайт «Mayfair»</h4>
+                  <span class="menu-price">490 ₽</span>
+                </div>
+                <p>Насыщенный шот с микропеной на фермерском или овсяном молоке без сахара.</p>
+                <span class="menu-meta">180 мл</span>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Колд-брю «St. James Reserve»</h4>
+                  <span class="menu-price">540 ₽</span>
+                </div>
+                <p>18-часовая экстракция на глыбе прозрачного льда с цедрой севильского апельсина.</p>
+                <span class="menu-meta">200 мл · Холодный</span>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Чай «Эрл Грей Бергамот №4»</h4>
+                  <span class="menu-price">590 ₽</span>
+                </div>
+                <p>Листовой ассам с натуральным маслом калабрийского бергамота в чугунном чайнике.</p>
+                <span class="menu-meta">500 мл · Подача на двоих</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cigars Panel -->
+          <div class="menu-panel" id="panel-cigars" role="tabpanel" aria-labelledby="tab-cigars" hidden>
+            <div class="menu-grid">
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Davidoff Signature 2000</h4>
+                  <span class="menu-price">3 900 ₽</span>
+                </div>
+                <p>Цветочный аромат, сливки, белый кедр и чистая утренняя сладость.</p>
+                <div class="menu-meta-row">
+                  <span class="menu-meta">Доминикана · Corona</span>
+                  <span class="strength" aria-label="Крепость 2 из 5">
+                    <i class="on"></i><i class="on"></i><i></i><i></i><i></i>
+                  </span>
+                </div>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Montecristo No. 2</h4>
+                  <span class="menu-price">4 800 ₽</span>
+                </div>
+                <p>Классическая торпеда с нотами кожи, какао, сухофруктов и тёплого перца.</p>
+                <div class="menu-meta-row">
+                  <span class="menu-meta">Куба · Pirámide</span>
+                  <span class="strength" aria-label="Крепость 4 из 5">
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                  </span>
+                </div>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Romeo y Julieta Short Churchills</h4>
+                  <span class="menu-price">4 200 ₽</span>
+                </div>
+                <p>Сбалансированный профиль: вишнёвое дерево, специи, сливочный финал.</p>
+                <div class="menu-meta-row">
+                  <span class="menu-meta">Куба · Robusto</span>
+                  <span class="strength" aria-label="Крепость 3 из 5">
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+                  </span>
+                </div>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Padrón 1964 Anniversary</h4>
+                  <span class="menu-price">4 400 ₽</span>
+                </div>
+                <p>Глубокий бархат эспрессо, тёмный шоколад, орех и выдержанный дуб.</p>
+                <div class="menu-meta-row">
+                  <span class="menu-meta">Никарагуа · Exclusivo</span>
+                  <span class="strength" aria-label="Крепость 4 из 5">
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                  </span>
+                </div>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Oliva Serie V Melanio</h4>
+                  <span class="menu-price">3 400 ₽</span>
+                </div>
+                <p>Богатая кремовая тяга, карамель, чёрный перец и жареные кофейные зёрна.</p>
+                <div class="menu-meta-row">
+                  <span class="menu-meta">Никарагуа · Figurado</span>
+                  <span class="strength" aria-label="Крепость 4 из 5">
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                  </span>
+                </div>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Partagás Serie D No. 4</h4>
+                  <span class="menu-price">4 500 ₽</span>
+                </div>
+                <p>Землистая глубина, пряный кедр и энергичное длительное послевкусие.</p>
+                <div class="menu-meta-row">
+                  <span class="menu-meta">Куба · Robusto</span>
+                  <span class="strength" aria-label="Крепость 5 из 5">
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pairings Panel -->
+          <div class="menu-panel" id="panel-pairings" role="tabpanel" aria-labelledby="tab-pairings" hidden>
+            <div class="menu-grid">
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Сет «Утро в Лондоне»</h4>
+                  <span class="menu-price">4 200 ₽</span>
+                </div>
+                <p>Davidoff Signature 2000 + флэт-уайт «Mayfair» и тёмный ганаш с морской солью.</p>
+                <span class="menu-meta">Рекомендуем с 09:00 до 14:00</span>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Сет «Дубовый клуб»</h4>
+                  <span class="menu-price">5 100 ₽</span>
+                </div>
+                <p>Padrón 1964 Anniversary + двойной эспрессо «Oak House Blend» + апельсиновый цукат.</p>
+                <span class="menu-meta">Плотная кофейная пара</span>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Сет «Вечерний янтарь»</h4>
+                  <span class="menu-price">5 900 ₽</span>
+                </div>
+                <p>Montecristo No. 2 + порция выдержанного односолодового дижестива (50 мл).</p>
+                <span class="menu-meta">18+ · Выбор сомелье</span>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head">
+                  <h4>Безалкогольный эликсир «Smoked Fig»</h4>
+                  <span class="menu-price">680 ₽</span>
+                </div>
+                <p>Инжир, розмарин, копчёная груша и тоник с лёгкой хинной горчинкой.</p>
+                <span class="menu-meta">220 мл · Идеально без кофеина</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-footnote">
+            <span>Полная карта хьюмидора и винный лист доступны в зале у консьержа.</span>
+            <button type="button" class="link-gold" data-open-booking>Запросить подбор под ваш вкус &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lounge & Private Lockers Section -->
+    <section class="section" id="lounge">
+      <div class="container">
+        <div class="lounge-box liquid-glass reveal">
+          <div class="lounge-info">
+            <span class="eyebrow">03 / Пространство</span>
+            <h2 class="section-title">Создано для <em>неспешных</em> разговоров и тишины</h2>
+            <p class="section-lead">
+              Два зала и два закрытых дубовых кабинета для деловых встреч, чтения и
+              вечернего ритуала. Мягкие кожаные кресла Chesterfield, латунные светильники
+              с диммированием и безупречная акустика.
+            </p>
+            <div class="lounge-stats">
+              <div class="stat">
+                <strong>18×</strong>
+                <span>воздухообмен в час</span>
+              </div>
+              <div class="stat">
+                <strong>110+</strong>
+                <span>позиций в хьюмидоре</span>
+              </div>
+              <div class="stat">
+                <strong>24</strong>
+                <span>именных ячейки</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lounge-zones">
+            <div class="zone-card liquid-glass-subtle">
+              <span class="zone-index">01</span>
+              <div>
+                <h4>Дубовый кофейный бар</h4>
+                <p>Утренний эспрессо, фильтр и лёгкая деловая посадка на 16 мест. Некурящая зона.</p>
+              </div>
+            </div>
+            <div class="zone-card liquid-glass-subtle">
+              <span class="zone-index">02</span>
+              <div>
+                <h4>Главная сигарная гостиная</h4>
+                <p>Кожаные кресла, низкие столы из цельного дуба и живая работа сигарного консьержа.</p>
+              </div>
+            </div>
+            <div class="zone-card liquid-glass-subtle">
+              <span class="zone-index">03</span>
+              <div>
+                <h4>Приватный кабинет</h4>
+                <p>Закрытое пространство до 6 гостей для переговоров, дегустаций и тихих вечеров.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts / Visiting Card Section -->
+    <section class="section section-contacts" id="contacts">
+      <div class="container">
+        <div class="contacts-grid">
+          <div class="contact-card liquid-glass-strong reveal">
+            <span class="eyebrow">04 / Визитная карточка</span>
+            <h2 class="section-title">Ждём вас на <em>Малой Бронной</em></h2>
+
+            <div class="contact-list">
+              <div class="contact-row">
+                <span class="contact-label">Адрес</span>
+                <p>Москва, ул. Малая Бронная, 18<br /><span class="muted">Вход через дубовую арку со двора</span></p>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Часы работы</span>
+                <p>Вс–Чт: 09:00 – 01:00<br />Пт–Сб: 09:00 – 02:30</p>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Телефон</span>
+                <p><a href="tel:+74951204890" class="link-plain">+7 (495) 120-48-90</a></p>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Почта</span>
+                <p><a href="mailto:concierge@oakandember.club" class="link-plain">concierge@oakandember.club</a></p>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <button type="button" class="btn btn-liquid-gold" data-open-booking>
+                <span>Забронировать визит</span>
+              </button>
+              <a href="https://yandex.ru/maps/?text=Москва,+Малая+Бронная,+18" target="_blank" rel="noopener noreferrer" class="btn btn-liquid-glass">
+                <span>Маршрут</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="map-card liquid-glass reveal" data-delay="120">
+            <div class="map-visual" aria-label="Схематическая карта расположения">
+              <div class="map-grid-lines"></div>
+              <div class="map-road road-a"></div>
+              <div class="map-road road-b"></div>
+              <div class="map-road road-c"></div>
+              <div class="map-park">
+                <span>Патриаршие пруды</span>
+              </div>
+              <div class="map-pin">
+                <span class="map-pin-pulse"></span>
+                <span class="map-pin-core">O&amp;E</span>
+              </div>
+            </div>
+            <div class="map-caption liquid-glass-subtle">
+              <div>
+                <strong>Smart Casual · 18+</strong>
+                <span>Сигарная гостиная работает для совершеннолетних гостей</span>
+              </div>
+              <span class="parking-badge">Валет-парковка</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>The Oak &amp; Ember</strong>
+        <span>© 2026 · Кофейня и сигарная гостиная</span>
+      </div>
+      <div class="footer-legal">
+        Минздрав предупреждает: употребление табачной продукции вредит вашему здоровью. 18+
+      </div>
+    </div>
+  </footer>
+
+  <!-- Liquid Glass Booking Modal -->
+  <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog liquid-glass-strong">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно бронирования">&times;</button>
+
+      <div id="bookingFormWrap">
+        <span class="eyebrow">Резерв стола или кресла</span>
+        <h3 id="bookingTitle" class="modal-title">Забронировать визит</h3>
+        <p class="modal-desc">
+          Консьерж подтвердит бронь по телефону в течение 10 минут и подготовит хьюмидор к вашему приходу.
+        </p>
+
+        <form id="bookingForm" class="booking-form">
+          <div class="form-row">
+            <label class="field">
+              <span>Ваше имя</span>
+              <input type="text" name="name" placeholder="Александр" required autocomplete="name" />
+            </label>
+            <label class="field">
+              <span>Телефон</span>
+              <input type="tel" name="phone" placeholder="+7 (999) 000-00-00" required autocomplete="tel" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Дата</span>
+              <input type="date" name="date" required />
+            </label>
+            <label class="field">
+              <span>Время</span>
+              <input type="time" name="time" value="19:30" required />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Зона</span>
+              <select name="zone">
+                <option value="Сигарная гостиная">Сигарная гостиная</option>
+                <option value="Кофейный бар (без дыма)">Кофейный бар (без дыма)</option>
+                <option value="Приватный кабинет (до 6 чел.)">Приватный кабинет (до 6 чел.)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Гостей</span>
+              <select name="guests">
+                <option value="1">1 гость</option>
+                <option value="2" selected>2 гостя</option>
+                <option value="3">3 гостя</option>
+                <option value="4">4 гостя</option>
+                <option value="5–6">5–6 гостей</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Пожелания (необязательно)</span>
+            <input type="text" name="note" placeholder="Любимая крепость сигар, тихий угол у панели..." />
+          </label>
+
+          <button type="submit" class="btn btn-liquid-gold btn-full">
+            <span>Подтвердить заявку</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="bookingSuccess" class="booking-success" hidden>
+        <div class="success-icon liquid-glass-chip">✓</div>
+        <h3 class="modal-title">Заявка принята</h3>
+        <p class="modal-desc" id="bookingSummary">
+          Благодарим. Мы уже готовим ваше кресло и свяжемся для подтверждения.
+        </p>
+        <button type="button" class="btn btn-liquid-glass btn-full" data-close-modal>
+          <span>Вернуться на сайт</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
